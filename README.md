@@ -32,7 +32,7 @@ The tests cover core user flows such as authentication, product management, and 
 
 ---
 
-## 🧱 Project Structure
+##  Project Structure
 
 - **Base**
   - WebDriver setup and teardown
@@ -45,7 +45,7 @@ The tests cover core user flows such as authentication, product management, and 
 
 ---
 
-## ▶️ How to Run
+##  How to Run
 
 1. Clone the repository
 2. Open the solution in Visual Studio
