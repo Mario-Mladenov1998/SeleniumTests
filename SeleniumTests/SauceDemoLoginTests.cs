@@ -13,6 +13,8 @@ using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Support.UI;
+using SeleniumTests.Pages;
+using Selenium.Pages;
 
 namespace SeleniumTests
 {
@@ -181,34 +183,25 @@ namespace SeleniumTests
         [Test]
         public void Complete_Checkout_Flow()
         {
-            driver.Navigate().GoToUrl("https://www.saucedemo.com/");
-            var username = driver.FindElement(By.Id("user-name"));
-            username.SendKeys("standard_user");
+            var loginPage = new LoginPage(driver);
+            var inventoryPage = new InventoryPage(driver);
+            var cartPage = new CartPage(driver);
+            var checkoutPage = new CheckoutPage(driver);
 
-            var password = driver.FindElement(By.Id("password"));
-            password.SendKeys("secret_sauce");
+            loginPage.Open();
+            loginPage.Login("standard_user", "secret_sauce");
+            Assert.That(driver.Url, Does.Contain("inventory"));
+            inventoryPage.OpenCart();
 
-            var loginButton = driver.FindElement(By.Id("login-button"));
-            loginButton.Click();
+            Assert.That(driver.Url, Does.Contain("cart"));
 
-            var addToCartButton = driver.FindElement(By.Id("add-to-cart-sauce-labs-backpack"));
-            addToCartButton.Click();
+            cartPage.ClickCheckout();
 
-            var cartIcon = driver.FindElement(By.ClassName("shopping_cart_link"));
-            cartIcon.Click();
+            checkoutPage.FillForm("Mario", "Mladenov", "1000");
+            checkoutPage.Continue();
+            checkoutPage.Finish();
 
-            driver.FindElement(By.Id("checkout")).Click();
-
-            driver.FindElement(By.Id("first-name")).SendKeys("Mario");
-            driver.FindElement(By.Id("last-name")).SendKeys("Mladenov");
-
-            driver.FindElement(By.Id("postal-code")).SendKeys("1000");
-            driver.FindElement(By.Id("continue")).Click();
-            driver.FindElement(By.Id("finish")).Click();
-
-            var successMessage = driver.FindElement(By.ClassName("complete-header"));
-
-            Assert.That(successMessage.Text, Does.Contain("Thank you"));
+            Assert.That(checkoutPage.GetSuccessMessage(), Does.Contain("Thank you"));
         }
     }
 }
